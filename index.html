@@ -277,6 +277,7 @@ function fmtShort(s){return new Intl.DateTimeFormat("it-IT",{day:"numeric",month
 function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d);}
 function mondayOf(s){var d=parseIso(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d);}
 function dayKeyForDate(s){var dow=parseIso(s).getDay();return["lun","lun","mar","mer","gio","ven","lun"][dow];}
+function dateForDayKey(dk){var off={lun:0,mar:1,mer:2,gio:3,ven:4}[dk];return addDays(mondayOf(TODAY),off==null?0:off);}
 function isWeekend(s){var dow=parseIso(s).getDay();return dow===0||dow===6;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -1143,7 +1144,7 @@ document.addEventListener("click",function(ev){
   if(act==="home-done"){DB.settings.homeDone=true;saveDB();render();toast("Perfetto: da ora aprila sempre dalla nuova icona in Home ✓");}
   else if(act==="mascot"){UI.mascot++;render();speak(["Forza, Luca: un chilo alla volta!","Io sollevo, tu segni le serie!","Niente scuse: riscaldamento e via!","Bicipiti in costruzione.","Fatta bene, non di fretta!"][UI.mascot%5]);}
   else if(act==="nav"){UI.view=el.getAttribute("data-view");UI.shareMsg="";render();scrollTop();}
-  else if(act==="pick-day"){UI.dayKey=el.getAttribute("data-day");UI.editKey=null;UI.confirmLoad=null;render();}
+  else if(act==="pick-day"){UI.dayKey=el.getAttribute("data-day");UI.date=dateForDayKey(UI.dayKey);UI.editKey=null;UI.confirmLoad=null;render();}
   else if(act==="date-prev"){openDate(addDays(UI.date,-1));}
   else if(act==="date-next"){openDate(addDays(UI.date,1));}
   else if(act==="date-today"){openDate(TODAY);}
