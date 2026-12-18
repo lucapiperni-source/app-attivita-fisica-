@@ -639,7 +639,7 @@ function isEmbedded(){
   try{return window.self!==window.top;}catch(e){return true;}
 }
 function homeCardHTML(){
-  if(DB.settings.homeDone)return "";
+  return "";
   var old=isStandalone();
   var h='<section class="card glass" style="margin-top:0;margin-bottom:16px;outline:2px solid var(--teal)" aria-label="Icona in schermata Home senza login">'
     +'<h3 style="font-size:20px">'+(old?"Questa è la vecchia icona: rifalla una volta sola":"In Home senza login: rifai l’icona una volta sola")+'</h3>'
